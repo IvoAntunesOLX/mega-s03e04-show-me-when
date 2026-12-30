@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="build" content="a094adcb8ad3518bde79a43dea1fafe99db9ce9c" />
+    <meta name="build" content="e06cf4107cf7e87c742117dca986ae682dba0591" />
     <title>sched-prod · incidents</title>
     <link rel="stylesheet" href="style.css" />
     <script type="module" src="app.js"></script>
@@ -19,6 +19,16 @@
       <p class="problem" role="alert" hidden>Cannot refresh the board. Trying again.</p>
       <ul data-testid="incident-list" class="list"></ul>
     </main>
-    <footer>sched-prod incident board · build <span data-testid="build-sha">a094adcb8ad3518bde79a43dea1fafe99db9ce9c</span></footer>
+    <aside data-testid="incident-panel" class="panel" tabindex="-1" aria-label="Incident" hidden>
+      <button type="button" class="panel-close" aria-label="Close panel">×</button>
+      <h2 class="panel-id"></h2>
+      <button type="button" data-testid="panel-ack" class="panel-ack">Ack</button>
+      <p class="panel-state" role="status"></p>
+      <p class="panel-sev"></p>
+      <p class="panel-what"></p>
+      <p class="panel-summary"></p>
+      <p>Opened <time class="panel-time"></time></p>
+    </aside>
+    <footer>sched-prod incident board · build <span data-testid="build-sha">e06cf4107cf7e87c742117dca986ae682dba0591</span></footer>
   </body>
 </html>
