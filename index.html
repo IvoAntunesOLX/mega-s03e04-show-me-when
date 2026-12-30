@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="build" content="a094adcb8ad3518bde79a43dea1fafe99db9ce9c" />
+    <title>sched-prod · incidents</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>incidents</h1>
+      <p class="sub">sched-prod · tonight</p>
+    </header>
+    <main data-testid="board">
+      <p data-testid="loader" class="loader" role="status">Loading incidents…</p>
+      <p data-testid="empty" class="empty" hidden>No incidents tonight.</p>
+      <p class="problem" role="alert" hidden>Cannot refresh the board. Trying again.</p>
+      <ul data-testid="incident-list" class="list"></ul>
+    </main>
+    <footer>sched-prod incident board · build <span data-testid="build-sha">a094adcb8ad3518bde79a43dea1fafe99db9ce9c</span></footer>
+  </body>
+</html>
