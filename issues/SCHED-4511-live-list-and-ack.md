@@ -12,3 +12,8 @@ On-call needs to see new incidents the moment they come in and take one with a c
   acked (`data-testid="acked"`) (R2).
 
 Acceptance: a new incident shows at the top without a reload; Ack on a row acks that incident.
+
+## Changed by product
+
+New incidents stay live at the top. Ack leaves the row: a row opens its incident panel (`data-testid="incident-panel"`,
+naming the incident id), and Ack lives there (`data-testid="panel-ack"`). This replaces the Ack button per row.

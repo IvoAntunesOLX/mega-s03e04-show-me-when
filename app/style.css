@@ -3,15 +3,34 @@ header, main, footer { padding: 12px 24px; }
 h1 { margin: 0; font-size: 22px; }
 .sub { margin: 2px 0 0; color: #666; }
 .list { list-style: none; margin: 0; padding: 0; max-width: 960px; }
-.row { display: grid; grid-template-columns: 90px 50px 1fr 200px auto; gap: 12px; align-items: center; min-height: 44px; padding: 0 12px; border-bottom: 1px solid #e5e5e5; background: #fff; }
+.row { border-bottom: 1px solid #e5e5e5; background: #fff; }
+.row .open { display: grid; grid-template-columns: 90px 50px 1fr 150px 60px; gap: 12px; align-items: center; width: 100%; min-height: 44px; padding: 0 12px; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.row:hover { background: #f1f4f8; }
+.row.is-open { box-shadow: inset 4px 0 0 #2457c5; }
 .row .id { font-family: ui-monospace, monospace; }
-.row.sev1 .sev { color: #b00020; font-weight: 600; }
-.row.sev2 .sev { color: #a15c00; }
+.row.sev1 .sev, .panel-sev.sev1 { color: #b00020; font-weight: 600; }
+.row.sev2 .sev, .panel-sev.sev2 { color: #a15c00; }
 .row time { color: #555; font-variant-numeric: tabular-nums; }
-.row .actions { display: flex; gap: 8px; align-items: center; justify-content: flex-end; min-width: 132px; }
-.row .actions button { font: inherit; min-width: 72px; padding: 4px 12px; cursor: pointer; }
-.row .actions button:disabled { cursor: default; }
 .row.is-acked { background: #eef7ee; }
 .row .mark { color: #1b6e2a; font-weight: 600; }
 .problem { color: #b00020; }
 footer { color: #777; font-size: 13px; }
+
+/* The panel stays put while the list moves under it. */
+[hidden] { display: none !important; }
+.panel { position: fixed; top: 76px; right: 16px; width: 240px; padding: 16px; background: #fff; border: 1px solid #ccd; border-radius: 8px; box-shadow: 0 6px 24px rgb(0 0 0 / 12%); }
+.panel h2 { margin: 0 0 12px; font: 600 20px ui-monospace, monospace; }
+.panel p { margin: 8px 0 0; }
+.panel-close { position: absolute; top: 8px; right: 8px; border: 0; background: none; font-size: 20px; cursor: pointer; }
+.panel-ack { display: block; width: 100%; padding: 10px; font: inherit; font-weight: 600; cursor: pointer; }
+.panel-ack:disabled { cursor: default; }
+@media (min-width: 900px) {
+  main .list { max-width: min(960px, calc(100% - 290px)); }
+}
+@media (max-width: 899px) {
+  .row .open { grid-template-columns: 90px 40px 1fr auto; }
+  .row .state { grid-column: 4; }
+  .row time { grid-column: 3; grid-row: 2; }
+  .panel { top: auto; right: 0; bottom: 0; left: 0; width: auto; border-radius: 8px 8px 0 0; }
+  body { padding-bottom: 280px; }
+}

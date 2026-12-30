@@ -19,6 +19,16 @@
       <p class="problem" role="alert" hidden>Cannot refresh the board. Trying again.</p>
       <ul data-testid="incident-list" class="list"></ul>
     </main>
+    <aside data-testid="incident-panel" class="panel" tabindex="-1" aria-label="Incident" hidden>
+      <button type="button" class="panel-close" aria-label="Close panel">×</button>
+      <h2 class="panel-id"></h2>
+      <button type="button" data-testid="panel-ack" class="panel-ack">Ack</button>
+      <p class="panel-state" role="status"></p>
+      <p class="panel-sev"></p>
+      <p class="panel-what"></p>
+      <p class="panel-summary"></p>
+      <p>Opened <time class="panel-time"></time></p>
+    </aside>
     <footer>sched-prod incident board · build <span data-testid="build-sha">__BUILD_SHA__</span></footer>
   </body>
 </html>
